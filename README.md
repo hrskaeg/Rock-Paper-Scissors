@@ -5,6 +5,8 @@ Solution for the take-home assignment "Rock Paper Scissors".
 Implemented rule engine for the game, with randomly generated computer moves. The game asks "best of how many games", and the user selects their move, and the computer makes its move.
 Tests are included for testing the rule engine. The implementation uses only c++ standard libraries.
 
+No AI was used during the entire time i was working on this task.
+
 
 ## Building
 1. cmake -S . -B build
@@ -48,13 +50,17 @@ Outcome evaluate(Move a, Move b) {
 We add 3 to ensure resulting int is positive. If above is true the user wins.
 However, this implementation requires a specific ordering of the move enum (0 must be beaten by 1, 1 by 2 etc.), but this is a fairly simple implementation detail, and int mapping is explicity made in the move enum.
 
+### Random move generation
+The random move generator takes a seed as a parameter, so that testing is always deterministic. This way a certain move order from the computer can also be replayed, if certain move strategies were to be attempted.
+
 ### Tradeoffs
 I explicitly mapped the enums of moves to integers, so that i could cast from int to a move (e.g. random move generator). This proposes a risk, that if the ordering of the moves in the enum is changed, then the game logic break. Also the setup is not extensible to other variants of rock paper scissors (where > 3 moves are possible). However, support for a different variant of RPS, would require a revisit to the evaluate funtion aswell.
 
 
 ## Assumptions
-Draws also dont count towards best of N. A best of 3 match can last more than 3 rounds.
-Only odd numbers are accepted as inputs for game length on the I/O boundary, as matches are based on "best of x games". However, the constructor can be called directly with an even number, as the match object holds the member "roundsToWin", which is an even number.
+The exercise asks that it should be possible to play n times. I interpreted this as "best of n".
+Draws dont count towards best of N. A best of 3 match can last more than 3 rounds, as i assumed that a winner of a match had to be found. No games can end in draws as is now.
+Only odd numbers are accepted as inputs for game length on the I/O boundary, as matches are based on "best of x games". However, the constructor can be called directly with an even number, as the match object holds the member "roundsToWin".
 
 
 

@@ -1,8 +1,20 @@
 #include "game.h"
 #include <iostream>
 #include <random>
+#include <sstream>
 
 std::mt19937 rng(std::random_device{}()); //new seed every time program runs
+
+//Reads one int. Returns true only if userinput contains exactly one integer
+bool readInt(int& out) {
+    std::string line;
+    if (!std::getline(std::cin, line)) throw std::runtime_error("input closed");
+
+    //converting string to stream for >> operator
+    std::istringstream iss(line);
+    char extra;
+    return (iss >> out) && !(iss >> extra);  // number read, and nothing left after it
+}
 
 
 int bestOfRounds(){
@@ -11,23 +23,20 @@ int bestOfRounds(){
             std::cout << "Best of how many rounds?\n";
 
             //Checks if int, > 0, and if odd.
-            if (std::cin >> n && n > 0 && n % 2 == 1) break;
-            //Else error, and we reset the stream buffer.
-            std::cin.clear();
+            if (readInt(n) && n > 0 && n % 2 == 1) break;
+            
             std::cout << "Please enter a positive odd number. \n";
             }
-
-    return n / 2 + 1; //best of n -> n / 2 + 1 rounds to win
-
+    return n;
 }
 
 rps::Move requestUserMove(){
     int n;
     while (true){
-    std::cout << "choose: Rock(0), Paper (1) or Scissors (2):\n";
-    if (std::cin >> n && n >= 0 && n <= 2) break; 
-    //Else invalid input, and we reset the stream buffer.
-    std::cin.clear();
+    std::cout << "\nChoose: Rock(0), Paper (1) or Scissors (2):\n";
+    if (readInt(n) && n >= 0 && n <= 2) break; 
+    
+    //else invalid output
     std::cout << "Please enter any of the options given. \n";
     }
     //cast int into move (enum explicitly numbered)
@@ -40,8 +49,9 @@ int main(){
     std::cout << "Rock-Paper-Scissors game \n";
 
     //initialize match with rounds requested by user
-    rps::Match match(bestOfRounds());
-
+    rps::Match match(bestOfRounds() / 2 + 1); //best of n -> n / 2 + 1 rounds to win
+    
+    
     //game loop
     while(!(match.isOver())){
 
@@ -52,7 +62,7 @@ int main(){
         rps::Move computer_move = rps::randomMove(rng);
 
         // share choices
-        std::cout << "You chose:" << rps::ToString(player_move) << std::endl;
+        std::cout << "\nYou chose:" << rps::ToString(player_move) << std::endl;
         std::cout << "Computer chose:" << rps::ToString(computer_move) << std::endl;
 
         //evaluate round (state updated in match object)
@@ -73,11 +83,11 @@ int main(){
         }
 
         //show current score
-        std::cout << "Current score is:\n";
+        std::cout << "\nCurrent score is:\n";
         std::cout << "Player wins: " << match.playerWins() << std::endl;
         std::cout << "Computer wins: " << match.computerWins() << std::endl;
         std::cout << "Draws: " << match.draws() << std::endl;
-        std::cout << "Rounds to win: " << match.roundsToWin() << std::endl;
+        std::cout << "Rounds to win: " << match.roundsToWin() << '\n' << std::endl;
 
 
 
