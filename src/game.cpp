@@ -17,4 +17,25 @@ namespace rps{
         //cast int into move (enum explicitly numbered)
         return static_cast<rps::Move>(dist(rng)); 
     }
-}
+
+    Outcome Match::playRound(Move player, Move computer){
+            if (isOver()) throw std::logic_error("Match is over");
+            //evaluate move
+            Outcome o = evaluate(player, computer);
+            
+            //update match state
+            switch (o)
+            {
+            case Outcome::Win:
+                playerWins_++;
+                break;
+            case Outcome::Lose:
+                computerWins_++;
+                break;
+            case Outcome::Draw:
+                draws_++;
+                break; 
+            }
+            return o;
+        }
+    }

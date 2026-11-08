@@ -43,43 +43,30 @@ namespace rps{
 
     class Match {
         public:
-        Match(int roundsToWin) : roundsToWin_(roundsToWin) {}
-
-        Outcome playRound(Move player, Move computer){
-            if (isOver()) throw std::logic_error("Match is over");
-            //evaluate move
-            Outcome o = evaluate(player, computer);
-            
-            //update match state
-            switch (o)
-            {
-            case Outcome::Win:
-                playerWins_++;
-                break;
-            case Outcome::Lose:
-                computerWins_++;
-                break;
-            case Outcome::Draw:
-                draws_++;
-                break; 
+        Match(int roundsToWin) : roundsToWin_(roundsToWin) {
+            if (roundsToWin <= 0){
+                throw std::invalid_argument("roundsToWin must be > 0");
             }
-            return o;
         }
+
+        Outcome playRound(Move player, Move computer);
         
         //check if match is over by comparing wins with wins req
         bool isOver() const {
             return playerWins_ == roundsToWin_ || computerWins_ == roundsToWin_;
         }
 
-        int playerWins(){return playerWins_;}
-        int computerWins(){return computerWins_;}
-        int roundsToWin(){return roundsToWin_;}
-        int draws(){return draws_;}
+        //getters
+        int playerWins() const{return playerWins_;}
+        int computerWins() const{return computerWins_;}
+        int roundsToWin() const{return roundsToWin_;}
+        int draws() const{return draws_;}
 
 
 
         private:
-        int roundsToWin_;
+        //const: once initialized never changed
+        const int roundsToWin_;
         int playerWins_ = 0, computerWins_ =  0, draws_ = 0; 
     };
 
