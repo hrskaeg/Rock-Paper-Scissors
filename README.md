@@ -57,7 +57,7 @@ We add 3 to ensure resulting int is positive. If above is true the user wins.
 However, this implementation requires a specific ordering of the move enum (0 must be beaten by 1, 1 by 2 etc.), but this is a fairly simple implementation detail, and int mapping is explicity made in the move enum.
 
 
-#### Considerations on implementation
+#### Considerations on evaluation
 This approach was chosen, as it made the code concise (1 line instead of 9 cases), and even with compiler optimization turning the switch case into jump tables, it would be a nested switch case statement (9 outcomes for 3 inputs), which would make it O(n^2) in memory space. The mod trick is just arithmetic instructions, and is thus O(1) in memory space, but the mod trick only works due to the cyclical properties of the game.
 The runtime complexity is the same for both implementations (O(1)), as a jump table is single indexed now matter how large n is.
 However, this is only relevant to Rock-Paper-Scissors variants extended to n options. 
