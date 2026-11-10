@@ -3,7 +3,8 @@
 #include <random>
 #include <sstream>
 
-std::mt19937 rng(std::random_device{}()); //new seed every time program runs
+//new seed every time program runs
+std::mt19937 rng(std::random_device{}()); 
 
 //Reads one int. Returns true only if userinput contains exactly one integer
 bool readInt(int& out) {
@@ -30,6 +31,7 @@ int bestOfRounds(){
     return n;
 }
 
+
 rps::Move requestUserMove(){
     int n;
     while (true){
@@ -42,7 +44,6 @@ rps::Move requestUserMove(){
     //cast int into move (enum explicitly numbered)
     return  static_cast<rps::Move>(n);
 }
-
 
 
 int main(){
@@ -84,17 +85,17 @@ int main(){
 
         //show current score
         std::cout << "\nCurrent score is:\n";
-        std::cout << "Player wins: " << match.playerWins() << std::endl;
-        std::cout << "Computer wins: " << match.computerWins() << std::endl;
-        std::cout << "Draws: " << match.draws() << std::endl;
-        std::cout << "Rounds to win: " << match.roundsToWin() << '\n' << std::endl;
+        std::cout << "Player wins: " << match.getPlayerWins() << std::endl;
+        std::cout << "Computer wins: " << match.getComputerWins() << std::endl;
+        std::cout << "Draws: " << match.getDraws() << std::endl;
+        std::cout << "Rounds to win: " << match.getRoundsToWin() << '\n' << std::endl;
 
 
 
     }
     
     //game concluded. Print output and exit
-    std::cout << "Game concluded. Winner is: \n " << (match.playerWins() > match.computerWins() ? "Player" : "Computer") << std::endl;
+    std::cout << "Game concluded. Winner is: \n " << (match.getPlayerWins() > match.getComputerWins() ? "Player" : "Computer") << std::endl;
 
     return 0;
     }

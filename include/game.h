@@ -33,14 +33,9 @@ namespace rps{
             case Outcome::Draw: return "Draw";
         }
     }
+    
 
-
-     
-
-    //Returns outcome for move a, given move b
-    Outcome evaluate(Move a, Move b);
-
-
+    //Match class. Holds and updates game state.
     class Match {
         public:
         Match(int roundsToWin) : roundsToWin_(roundsToWin) {
@@ -49,6 +44,7 @@ namespace rps{
             }
         }
 
+        //plays a round given player move and computer moves. Updates match state internally.
         Outcome playRound(Move player, Move computer);
         
         //check if match is over by comparing wins with wins req
@@ -57,21 +53,23 @@ namespace rps{
         }
 
         //getters
-        int playerWins() const{return playerWins_;}
-        int computerWins() const{return computerWins_;}
-        int roundsToWin() const{return roundsToWin_;}
-        int draws() const{return draws_;}
+        int getPlayerWins() const{return playerWins_;}
+        int getComputerWins() const{return computerWins_;}
+        int getRoundsToWin() const{return roundsToWin_;}
+        int getDraws() const{return draws_;}
 
 
 
         private:
-        //const: once initialized never changed
-        const int roundsToWin_;
+        const int roundsToWin_; // const: once initialized not changed.
         int playerWins_ = 0, computerWins_ =  0, draws_ = 0; 
     };
 
 
-    //random move generator for computer move
+    //Returns outcome for move a, given move b
+    Outcome evaluate(Move a, Move b);
+
+    //random move generator for computer move. Takes seed
     Move randomMove(std::mt19937& rng);
 }
 
