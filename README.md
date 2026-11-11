@@ -82,7 +82,6 @@ Draws dont count towards best of N. A best of 3 match can last more than 3 round
 Only odd numbers are accepted as inputs for game length on the I/O boundary, as matches are based on "best of x games". However, the constructor can be called directly with an even number, as the match object holds the member "roundsToWin".
 
 The scope of the exercise was difficult for me to judge, so I refrained from implementing the features described in future work. I wanted my solution for the core game logic to be as concise and clear as possible.
-Overall time spent: 10 hours, which includes time researching the game and its variants, and writing this README.
 
 
 ## Future work

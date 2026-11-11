@@ -56,8 +56,10 @@ namespace rps{
         bool isOver() const {
             return playerWins_ == roundsToWin_ || computerWins_ == roundsToWin_;
         }
+        
 
         //getters
+
         int getPlayerWins() const{return playerWins_;}
         int getComputerWins() const{return computerWins_;}
         int getRoundsToWin() const{return roundsToWin_;}
