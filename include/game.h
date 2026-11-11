@@ -10,7 +10,7 @@ namespace rps{
     //Move's player and computer can take
     enum class Move { Rock = 0, Paper = 1, Scissors = 2 };
     
-    //Returns string given a move
+    //Returns string given a move. Throws if value is out of range (invalid cast etc.)
     inline std::string ToString(Move m){
         switch (m)
         {
@@ -18,13 +18,15 @@ namespace rps{
             case Move::Paper:       return "Paper";
             case Move::Scissors:    return "Scissors";
         }
+        //throw if none of the above cases
+        throw std::invalid_argument("invalid move");
     }
 
     
     //outcome of a round
     enum class Outcome { Win, Lose, Draw };
 
-    //Returns string given an outcome
+    //Returns string given an outcome. Throws if value is out of range (invalid cast etc.)
     inline std::string ToString(Outcome o){
         switch (o)
         {
@@ -32,6 +34,8 @@ namespace rps{
             case Outcome::Lose: return "Lose";
             case Outcome::Draw: return "Draw";
         }
+        //throw if none of the above cases
+        throw std::invalid_argument("invalid outcome");
     }
     
 

@@ -86,4 +86,5 @@ Overall time spent: 10 hours, which includes time researching the game and its v
 
 
 ## Future work
-Improving the input parsing on the I/O boundary, such as allowing input like "rock"/'r'. Also catching exceptions, instead of unwinding to terminate the program.
+Improving the input parsing on the I/O boundary, such as allowing input like "rock"/'r'. Also catching and handling exceptions, instead of unwinding to terminate the program.
+The testing could also be improved, with more idiomatic printf debugging, to see what the tests are doing, when the test program is run.
