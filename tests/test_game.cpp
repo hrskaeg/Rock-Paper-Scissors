@@ -22,6 +22,7 @@ void testEvaluate(){
 
 }
 
+
 void testMatchEndsWhenRoundsReachesTarget(){
     Match m(2);
     //check if match is over after 1 round has been won, in a game of first to 2
@@ -33,6 +34,7 @@ void testMatchEndsWhenRoundsReachesTarget(){
     assert(m.isOver());
 }
 
+
 void testDrawsDoNotEndMatch() {
     Match m(1);
     m.playRound(Move::Rock, Move::Rock);
@@ -41,13 +43,13 @@ void testDrawsDoNotEndMatch() {
 
 void testRandomMoveProducesAllMoves(){
     //same seed efter time test runs
-    std::mt19937 rng(42);
+    std::mt19937 rng(67);
     
-    //keep track of moves seen in a set.
+    //keep track of moves seen in a set (set ADT holds no duplicate values).
     std::set<Move> seen;
     for (int i = 0; i < 100; ++i) seen.insert(randomMove(rng));
     
-    //size == 3 if all moves has been seen. Very unlikely that this test doesnt provide all moves P(fail) = 3 * (2/3)^100 -  3 * (1/3)^100 == very small number
+    //size == 3 if all moves has been seen. Very unlikely that this test doesnt provide all moves P(fail) = 3 * (2/3)^100 -  3 * (1/3)^100 = very small number
     assert(seen.size() == 3);
 }
 

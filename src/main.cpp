@@ -3,10 +3,11 @@
 #include <random>
 #include <sstream>
 
+
 //new seed every time program runs
 std::mt19937 rng(std::random_device{}()); 
 
-//Reads one int. Returns true only if userinput contains exactly one integer
+//Reads one int. Returns true only if userinput contains exactly one integer. Throws if input has ended.
 bool readInt(int& out) {
     std::string line;
     if (!std::getline(std::cin, line)) throw std::runtime_error("input closed");
@@ -83,15 +84,13 @@ int main(){
                 break;
         }
 
+
         //show current score
         std::cout << "\nCurrent score is:\n";
         std::cout << "Player wins: " << match.getPlayerWins() << std::endl;
         std::cout << "Computer wins: " << match.getComputerWins() << std::endl;
         std::cout << "Draws: " << match.getDraws() << std::endl;
         std::cout << "Rounds to win: " << match.getRoundsToWin() << '\n' << std::endl;
-
-
-
     }
     
     //game concluded. Print output and exit

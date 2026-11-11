@@ -9,7 +9,7 @@ namespace rps{
     }
 
 
-    // seed is passed
+    //rng is passed
     Move randomMove(std::mt19937& rng){
         //provide range for number
         std::uniform_int_distribution<int> dist(0,2);

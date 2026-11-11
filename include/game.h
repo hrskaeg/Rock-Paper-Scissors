@@ -38,13 +38,14 @@ namespace rps{
     //Match class. Holds and updates game state.
     class Match {
         public:
+        //constructor: throws on non-positive integers
         Match(int roundsToWin) : roundsToWin_(roundsToWin) {
             if (roundsToWin <= 0){
                 throw std::invalid_argument("roundsToWin must be > 0");
             }
         }
 
-        //plays a round given player move and computer moves. Updates match state internally.
+        //plays a round given player move and computer moves. Updates match state internally. Throws if called when match isOver.
         Outcome playRound(Move player, Move computer);
         
         //check if match is over by comparing wins with wins req
@@ -69,7 +70,7 @@ namespace rps{
     //Returns outcome for move a, given move b
     Outcome evaluate(Move a, Move b);
 
-    //random move generator for computer move. Takes seed
+    //random move generator for computer move. Random-Number-Generator is passed.
     Move randomMove(std::mt19937& rng);
 }
 

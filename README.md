@@ -5,8 +5,6 @@ Solution for the take-home assignment "Rock Paper Scissors".
 Implemented rule engine for the game, with randomly generated computer moves. The game asks "best of how many games", and the user selects their move, and the computer makes its move.
 Tests are included for testing the rule engine. The implementation uses only c++ standard libraries.
 
-No AI was used during the entire time i was working on this task.
-
 
 ## Building
 1. cmake -S . -B build
